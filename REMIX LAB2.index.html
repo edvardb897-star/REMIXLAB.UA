@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Remixlab.ua</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #111;
+            color: #fff;
+        }
+
+        header {
+            background: #1db954;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .track {
+            background: #222;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .track h3 {
+            margin: 0;
+        }
+
+        .btn {
+            background: #1db954;
+            border: none;
+            padding: 8px 12px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #000;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Remixlab.ua</div>
+    <nav>
+        <a href="#">Головна</a>
+        <a href="#">Топ</a>
+        <a href="#">Жанри</a>
+        <a href="#">Завантажити</a>
+        <a href="#">Увійти</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>🔥 Нові треки</h2>
+
+    <div class="track">
+        <h3>DJ Example - Summer Remix</h3>
+        <p>Жанр: House</p>
+        <button class="btn">▶ Слухати</button>
+    </div>
+
+    <div class="track">
+        <h3>MC Beat - Night Vibes</h3>
+        <p>Жанр: Pop</p>
+        <button class="btn">▶ Слухати</button>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Remixlab.ua
+</footer>
+
+</body>
+<h2>🔐 Реєстрація</h2>
+
+<input type="text" id="username" placeholder="Логін"><br><br>
+<input type="password" id="password" placeholder="Пароль"><br><br>
+
+<button class="btn" onclick="register()">Зареєструватися</button>
+
+<p id="message"></p>
+<script>
+function register() {
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if (!username || !password) {
+        document.getElementById("message").innerText = "❌ Заповни всі поля";
+        return;
+    }
+
+    let user = {
+        username: username,
+        password: password
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    document.getElementById("message").innerText = "✅ Успішна реєстрація!";
+}
+</script>
